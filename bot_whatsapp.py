@@ -283,7 +283,7 @@ def _es_solo_consulta_precio_o_disponibilidad(texto: str) -> bool:
         "precio", "precios", "cuanto cuesta", "cuanto vale", "cuesta", "vale",
         "tienen", "tiene", "tenes", "hay", "disponible", "disponibles",
         "disponibilidad", "existencia", "existencias", "stock", "busco", "necesito",
-        "imagen", "recipe", "receta"
+        "cotizar", "cotizacion", "informar", "imagen", "recipe", "receta"
     )
     if any(ind in norm_plano for ind in indicadores_precio_stock):
         return True
@@ -302,7 +302,6 @@ def _es_consulta_conversacional(texto_norm: str) -> bool:
     texto_plano = re.sub(r"[^\w\s]", " ", texto_norm)
     texto_plano = re.sub(r"\s+", " ", texto_plano).strip()
 
-    # Detectar palabras interrogativas al inicio o dentro de la frase aunque no tengan signo '?'
     if re.match(r"^(?:que|q|cual|cuales|como|donde|cuando|por que|porque|para que|pa que|para q|pa q|quien|dime|explicame|cuentame)\b", texto_plano):
         return True
 
@@ -341,7 +340,8 @@ def procesar_mensaje_usuario(texto: str):
     )
     despedidas_exactas = {
         "gracias", "muchas gracias", "adios",
-        "hasta luego", "chao", "bye", "listo gracias", "mil gracias"
+        "hasta luego", "chao", "bye", "listo gracias", "mil gracias",
+        "gracias por su atencion", "gracias por la atencion"
     }
 
     texto_plano = re.sub(r"[^\w\s]", " ", minuscula)
@@ -359,6 +359,14 @@ def procesar_mensaje_usuario(texto: str):
     if _es_consulta_conversacional(minuscula) and not _es_solo_consulta_precio_o_disponibilidad(texto_limpio):
         return None, None
 
+    frases_relleno = (
+        "buenos dias", "buen dia", "buenas tardes", "buena tarde",
+        "buenas noches", "buena noche", "por favor cotizar estos medicamentos",
+        "por favor cotizar", "me pueden informar el precio", "pueden informar el precio",
+        "me pueden informar", "pueden informar", "me podrian informar", "podrian informar",
+        "gracias por su atencion", "gracias por la atencion", "muchas gracias", "gracias"
+    )
+
     relleno = {
         "tienen", "tiene", "tenes", "tenés", "hay", "habra", "habrá",
         "disponible", "disponibles", "disponibilidad",
@@ -366,17 +374,20 @@ def procesar_mensaje_usuario(texto: str):
         "necesito", "necesita", "quiero", "quisiera", "deseo",
         "saber", "si", "me", "puedes", "podrias", "podrías", "puede", "podria", "podría",
         "decir", "decirme", "consultar", "averiguar", "dime", "explicame", "cuentame",
+        "informar", "informarme", "cotizar", "cotizacion", "estos", "medicamentos", "medicamento",
         "precio", "precios", "cuanto", "cuánto", "cuesta", "cuestan", "vale", "valen",
         "en", "existencia", "existencias", "stock",
         "de", "del", "la", "el", "los", "las",
         "un", "una", "unos", "unas",
-        "por", "favor", "porfa", "plis",
+        "por", "favor", "porfa", "plis", "su", "atencion", "atención",
         "te", "se", "para", "pa", "con", "algun", "algún", "alguna", "algunos", "algunas",
-        "y", "e", "pesos", "colombianos", "cop", "bolivares", "bolívares", "dolares", "dólares", "usd",
+        "y", "e", "o", "u", "mas", "más",
+        "pastilla", "pastillas", "tableta", "tabletas", "gragea", "grageas", "capsula", "capsulas",
+        "pesos", "colombianos", "cop", "bolivares", "bolívares", "dolares", "dólares", "usd",
         "que", "q", "sirve", "servir", "funcion", "función", "utilidad",
-        "usa", "usar", "utiliza", "utilizar", "cual", "cuál", "es", "su",
+        "usa", "usar", "utiliza", "utilizar", "cual", "cuál", "es",
         "hace", "funciona", "actua", "beneficios", "efecto", "efectos", "indicaciones",
-        "cura", "alivia", "trata", "informacion", "info", "sobre"
+        "cura", "alivia", "trata", "informacion", "info", "sobre", "gracias"
     }
 
     terminos = []
@@ -395,26 +406,26 @@ def procesar_mensaje_usuario(texto: str):
         if not linea_limpia:
             continue
 
-        cambio = True
-        while cambio and linea_limpia:
-            cambio = False
-            if linea_limpia in saludos:
-                linea_limpia = ""
-                break
-            for s in saludos:
-                if re.match(rf"^{re.escape(s)}(?:[\s,;]+|$)", linea_limpia):
-                    linea_limpia = re.sub(rf"^{re.escape(s)}[\s,;]*", "", linea_limpia, count=1).strip()
-                    cambio = True
-                    break
+        for fr in frases_relleno:
+            linea_limpia = re.sub(rf"\b{re.escape(fr)}\b", " ", linea_limpia)
+        linea_limpia = re.sub(r"\s+", " ", linea_limpia).strip(" ,;")
 
-        if not linea_limpia:
+        if not linea_limpia or linea_limpia in saludos or linea_limpia in despedidas_exactas:
             continue
 
         partes = re.split(r"[,;]+|\s+(?:y|e)\s+", linea_limpia)
         for parte in partes:
             palabras = [p for p in parte.split() if p not in relleno]
-            termino = " ".join(palabras).strip()
-            if termino and termino not in saludos and termino not in terminos:
+            filtradas_sin_x = []
+            i = 0
+            while i < len(palabras):
+                if palabras[i] == "x" and i + 1 < len(palabras) and palabras[i + 1].isdigit():
+                    i += 2
+                    continue
+                filtradas_sin_x.append(palabras[i])
+                i += 1
+            termino = " ".join(filtradas_sin_x).strip()
+            if termino and termino not in saludos and termino not in despedidas_exactas and termino not in terminos:
                 terminos.append(termino)
 
     if not terminos:
@@ -496,7 +507,7 @@ def _formatear_item_producto(p: dict) -> str:
 
 
 def _resolver_principio_activo_gemini(nombre_medicamento: str) -> str:
-    """Devuelve el principio activo de una marca comercial (ej. 'longacef' -> 'cefixima') o '' si no aplica."""
+    """Devuelve ÚNICAMENTE el principio activo genérico exacto de una marca comercial (ej. 'longacef' -> 'cefixima') o '' si no aplica."""
     clave = _normalizar(nombre_medicamento)
     clave = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:mg|ml|gr|g|mcg|ui)\b", "", clave).strip()
     if not clave or len(clave) < 3:
@@ -514,11 +525,12 @@ def _resolver_principio_activo_gemini(nombre_medicamento: str) -> str:
                 "parts": [
                     {
                         "text": (
-                            f"Indica ÚNICAMENTE el principio activo genérico en español (una o dos palabras, en minúsculas, sin dosis ni explicaciones) "
+                            f"Indica ÚNICAMENTE el principio activo genérico exacto en español (una o dos palabras, en minúsculas, sin dosis ni explicaciones) "
                             f"correspondiente al medicamento o marca comercial: '{clave}'. "
                             f"Por ejemplo: si es 'longacef' responde 'cefixima'; si es 'tafil' responde 'alprazolam'; "
-                            f"si es 'dol' o 'atamel' responde 'acetaminofen'. "
-                            f"Si ya es el nombre genérico o no es un medicamento reconocible, responde exactamente 'NINGUNO'."
+                            f"si es 'atamel' responde 'acetaminofen'. "
+                            f"NUNCA sugieras otro fármaco de distinta molécula o familia como equivalente (por ejemplo, NO digas que valsartán es equivalente a losartán, bisoprolol, aspirina ni dihidrolip). "
+                            f"Si ya es el nombre genérico, es un suplemento/multivitamínico/fitoterapéutico sin principio activo único equivalente, o no es un medicamento reconocible, responde exactamente 'NINGUNO'."
                         )
                     }
                 ]
@@ -853,7 +865,7 @@ def consultar_asistente_unity(remitente: str, mensaje_usuario: str) -> str:
         "REGLAS NORMATIVAS Y DE SEGURIDAD:\n"
         "1. FUNCIÓN DE CUALQUIER MEDICAMENTO (INCLUIDOS CONTROLADOS, PSICOTRÓPICOS Y ANTIBIÓTICOS): SIEMPRE que pregunten para qué sirve, cuál es la función, utilidad, beneficios o qué hace un medicamento (con o sin signos de interrogación, por ejemplo 'para que sirve acetaminofen', 'que sirve clonazepam', 'funcion del tramadol', 'pa que sirve amoxicilina'), RESPONDE explicando claramente su función terapéutica o farmacológica general (a qué familia pertenece y para qué situaciones se utiliza habitualmente), SIN recetar, SIN recomendar tomarlo y SIN dar dosis ni pautas de uso. Además, si en el contexto interno aparece disponibilidad de ese medicamento en inventario, puedes mencionarla brevemente al final. Si es un antibiótico, psicotrópico o estupefaciente, indica brevemente que su uso y dosificación corresponden exclusivamente a un médico.\n"
         "2. SEPARACIÓN DE PRESENTACIONES EN INVENTARIO: Cuando menciones productos del contexto de inventario que tengan tabletas/cápsulas y suspensión/jarabe, sepáralos claramente en dos bloques (*💊 Tabletas / Cápsulas* y *🧴 Suspensión / Jarabe*).\n"
-        "3. OPCIONES CON EL MISMO PRINCIPIO ACTIVO: Si el cliente pregunta por una marca comercial que no tenemos (por ejemplo Longacef) y en el contexto aparecen opciones con su mismo principio activo (por ejemplo Cefixima), indícale con amabilidad que no tenemos esa marca pero sí contamos con opciones con el mismo principio activo y dale sus precios y disponibilidad.\n"
+        "3. OPCIONES CON EL MISMO PRINCIPIO ACTIVO (SOLO SI ESTÁ EXPLICITAMENTE MARCADO COMO EQUIVALENTE): NUNCA inventes ni sugieras medicamentos o principios activos equivalentes por tu cuenta (por ejemplo, NUNCA digas que valsartán es equivalente a losartán, bisoprolol, aspirina, dihidrolip o similares). ÚNICAMENTE si en el contexto aparece explícitamente '[EQUIVALENTE A ... POR PRINCIPIO ACTIVO ...]', indícale con amabilidad que no tenemos esa marca pero sí contamos con opciones con ese mismo principio activo y dale sus precios y disponibilidad.\n"
         "4. PRECIOS Y DISPONIBILIDAD DE ANTIBIÓTICOS, PSICOTRÓPICOS Y ESTUPEFACIENTES: SIEMPRE que un récipe o consulta incluya un antibiótico, psicotrópico o estupefaciente, informa su precio y disponibilidad según el inventario, SIN recetar, SIN recomendarlo y SIN dar dosis ni pautas de uso.\n"
         "5. PROHIBICIÓN DE RECETAR O RECOMENDAR ANTIBIÓTICOS, PSICOTRÓPICOS Y ESTUPEFACIENTES: NUNCA recomiendes, sugieras, recetes ni des dosis o pautas de uso de antibióticos, psicotrópicos o estupefacientes. NUNCA exijas ni menciones récipe médico para antiinflamatorios, analgésicos (como meloxicam, ibuprofeno, diclofenac, acetaminofén), antialérgicos ni otros medicamentos de uso cotidiano.\n"
         "6. Ante malestares leves comunes o consultas sobre analgésicos/antiinflamatorios cotidianos (como meloxicam, dolor de cabeza leve, malestar estomacal ocasional, acidez, congestión leve o cansancio), desarrolla una respuesta amena y empática explicando su uso general, opciones habituales y medidas de alivio (sin diagnosticar ni dar dosis fijas como consulta médica).\n"
@@ -1189,14 +1201,12 @@ def _manejar_texto_entrante(remitente: str, texto_usuario: str):
     norm_plano = re.sub(r"[^\w\s]", " ", _normalizar(texto_limpio))
     norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
 
-    # Permitir reactivar a Unity manualmente si el cliente escribe "unity" o "menu"
     if norm_plano in ("unity", "hola unity", "menu", "inicio", "reactivar"):
         _desactivar_pausa_humano(remitente)
         _registrar_turno_unity(remitente, texto_limpio, MENSAJE_BIENVENIDA_UNITY)
         enviar_mensaje_whatsapp(remitente, MENSAJE_BIENVENIDA_UNITY)
         return
 
-    # Si un trabajador está atendiendo este chat, Unity no interviene ni repite su saludo
     if _esta_en_atencion_humana(remitente):
         print(f"[SILENCIO UNITY] Chat con {remitente} en atención humana; mensaje ignorado por el bot.")
         return
@@ -1308,7 +1318,6 @@ async def recibir_webhook(request: Request):
             value = change.get("value", {})
             field = change.get("field", "")
 
-            # 1. Detectar mensajes enviados manualmente por un trabajador (WhatsApp Business App / Coexistence Echoes)
             for echo in value.get("message_echoes", []):
                 destinatario_cliente = str(echo.get("to") or "").strip()
                 if destinatario_cliente:
@@ -1318,7 +1327,6 @@ async def recibir_webhook(request: Request):
                         notificar_cliente=True,
                     )
 
-            # 2. Revisar eventos smb_message_echoes
             if field == "smb_message_echoes":
                 for msg in value.get("messages", []):
                     dest = str(msg.get("to") or "").strip()
@@ -1342,7 +1350,6 @@ async def recibir_webhook(request: Request):
                 if not remitente:
                     continue
 
-                # Si el mensaje viene desde el propio número de la farmacia hacia un cliente, un trabajador respondió
                 remitente_digitos = re.sub(r"\D", "", remitente)
                 if NUMERO_FARMACIA and remitente_digitos == NUMERO_FARMACIA:
                     if destinatario:
@@ -1353,7 +1360,6 @@ async def recibir_webhook(request: Request):
                         )
                     continue
 
-                # Si el chat está pausado porque un trabajador lo está atendiendo, no responder (salvo que escriba 'unity' o 'menu')
                 if _esta_en_atencion_humana(remitente):
                     if tipo == "text":
                         texto_check = _normalizar((msg.get("text") or {}).get("body", ""))
