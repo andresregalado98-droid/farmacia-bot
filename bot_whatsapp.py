@@ -105,8 +105,8 @@ GRUPOS_EQUIVALENCIAS_LOCALES = [
     {"atorvastatina", "lipitor", "atorvast", "lipex"},
     {"rosuvastatina", "crestor", "rosuvast"},
     {"metformina", "glucofage", "glafornil", "diaformina"},
-    {"amoxicilina", "amoxal", "trimoxal"},
-    {"amoxicilina acido clavulanico", "amoxicilina clavulanico", "fulgram", "augmentin", "clavumox", "curam", "amoxiduo"},
+    {"amoxicilina", "amoxal", "trimoxal", "amoxiduo"},
+    {"amoxicilina acido clavulanico", "amoxicilina clavulanico", "fulgram", "augmentin", "clavumox", "curam"},
     {"azitromicina", "zitromax", "azitrom", "saver"},
     {"cefixima", "longacef"},
     {"ciprofloxacina", "ciprofloxacino", "ciproxina", "ciprolet"},
@@ -150,7 +150,7 @@ PALABRAS_CONTROLADOS_Y_ANTIBIOTICOS = {
     "minociclina", "clindamicina", "metronidazol", "tinidazol", "secnidazol",
     "ornidazol", "trimetoprim", "sulfametoxazol", "bactrim", "bactron",
     "gentamicina", "amikacina", "penicilina", "sultamicilina", "unasyn",
-    "augmentin", "fulgram", "clavumox", "curam",
+    "augmentin", "fulgram", "clavumox", "curam", "amoxiduo",
     "nitrofurantoina", "fosfomicina", "meropenem", "vancomicina", "linezolid",
 }
 
@@ -647,7 +647,7 @@ def _resolver_equivalentes_gemini(nombre_medicamento: str) -> list:
                             f"- 'fulgram' -> [\"amoxicilina acido clavulanico\", \"augmentin\", \"clavumox\", \"curam\"]\n"
                             f"- 'longacef' -> [\"cefixima\"]\n"
                             f"- 'tafil' -> [\"alprazolam\"]\n"
-                            f"NUNCA incluyas fármacos de distinta molécula o familia (ej. NO pongas valsartán para losartán). "
+                            f"NUNCA incluyas fármacos de distinta molécula o composición (ej. NO pongas amoxiduo/amoxicilina sola para fulgram/amoxicilina+clavulánico, ni valsartán para losartán). "
                             f"Si no aplica o no se reconoce, responde []."
                         )
                     }
