@@ -21,8 +21,9 @@ MENSAJE_BIENVENIDA_UNITY = (
     "🩺 *2. Orientación en malestares leves y función de medicamentos:* Cuéntame si tienes algún malestar común o pregúntame para qué sirve cualquier medicamento y te explico su función con claridad 🌿💧.\n"
     "🎙️ *3. ¡También entiendo notas de voz!:* Si vas ocupado o prefieres hablar, envíame un audio y te respondo igual de rápido 🗣️✨.\n"
     "📸 *4. Lectura de récipes y fotos:* Envíame una foto de tu récipe médico, caja o lista y reviso los medicamentos en inventario al momento 📋💊.\n"
-    "📍 *5. Ubicación, horario y cómo llegar:* Pregúntame dónde estamos y te envío nuestra dirección exacta, enlace de Google Maps 🗺️ y horario (*Lunes a Sábado: 7:00 AM a 10:30 PM | Domingo: Cerrado* ⏰).\n"
-    "👩‍⚕️ *6. Atención personalizada:* Si necesitas hablar con nuestro equipo de mostrador, solo escribe *asesor* en cualquier momento 🤝.\n\n"
+    "💳 *5. Métodos de pago disponibles:* Escríbeme *pagar* o *métodos de pago* y te envío nuestros datos de Pago Móvil, Bancolombia y Binance 📲✨.\n"
+    "📍 *6. Ubicación, horario y cómo llegar:* Pregúntame dónde estamos y te envío nuestra dirección exacta, enlace de Google Maps 🗺️ y horario (*Lunes a Sábado: 7:00 AM a 10:30 PM | Domingo: Cerrado* ⏰).\n"
+    "👩‍⚕️ *7. Atención personalizada:* Si necesitas hablar con nuestro equipo de mostrador, solo escribe *asesor* en cualquier momento 🤝.\n\n"
     "⚠️ *Compromiso sanitario (MPPS / Ley Orgánica de Drogas):* Puedo informarte precios, disponibilidad y para qué sirve cada medicamento, pero nunca recomiendo, indico ni doy dosis o pautas de uso de *antibióticos*, *psicotrópicos* ni *estupefacientes*; su indicación y dosis corresponden a un *médico*.\n\n"
     "¿Qué producto buscas o en qué te puedo ayudar hoy? 💬😊"
 )
@@ -31,13 +32,30 @@ MENSAJE_BIENVENIDA_PRODUCTO = (
     "¡Hola! 👋😊 Soy *✨🤖 UNITY — TU GUÍA DE FARMACIA Y ASISTENTE VIRTUAL 🩺✨* en *Farmacia Unitas Norte* (RIF: *J-298120886*) 🏥. Aquí tienes lo que encontré para ti:\n"
 )
 
+MENSAJE_METODOS_PAGO = (
+    "¡Con mucho gusto! 💳😊 Aquí tienes los *métodos de pago disponibles* de *Farmacia Unitas Norte* (RIF: *J-298120886*) 🏥✨:\n\n"
+    "🇻🇪 *Pago Móvil:*\n"
+    "• *Cédula:* 1872811\n"
+    "• *Teléfono:* 04147176275\n"
+    "• *Banco:* Banco de Venezuela\n\n"
+    "🇨🇴 *Bancolombia:*\n"
+    "• *Cuenta:* 82492740426\n"
+    "• *Titular:* Dariangela Valeria Sánchez S.\n"
+    "• *Tipo:* Ahorro\n\n"
+    "🟡 *Binance:*\n"
+    "• *ID:* 153484973\n"
+    "• *Correo:* Andres.regalado98@gmail.com\n\n"
+    "📸 *Importante:* Una vez realices el pago, por favor *envía el capture (comprobante)* por este mismo chat para verificarlo y procesar tu pedido de inmediato ✅🙌.\n\n"
+    "🤖 _Sigo aquí como *✨🤖 UNITY — TU GUÍA DE FARMACIA 🩺✨* por si necesitas consultar otro producto o escribir *asesor* para atención personalizada 👩‍⚕️💙._"
+)
+
 MENSAJE_DESPEDIDA = (
     "¡Muchas gracias por confiar en *Farmacia Unitas Norte* (RIF: *J-298120886*)! 💙✨\n"
     "📍 *Nos encuentras en:* Calle 5 entre carreras 11 y 12 de La Concordia, media cuadra bajando del Hospital Central.\n"
     "⏰ *Horario de atención:* Lunes a Sábado de *7:00 AM a 10:30 PM* | Domingo: *Cerrado*.\n\n"
     "Recuerda que sigo aquí como *✨🤖 UNITY — TU GUÍA DE FARMACIA Y ASISTENTE VIRTUAL 🩺✨* al servicio del cliente 🙌😊. "
     "Puedes escribirme o enviarme un audio 🎙️ con otro producto 💊, preguntarme para qué sirve un medicamento o sobre algún malestar leve 🩺, "
-    "o escribir *asesor* para recibir atención personalizada de nuestro equipo 👩‍⚕️. ¡Que tengas un excelente día! ☀️💛"
+    "pedirme los *métodos de pago* 💳 o escribir *asesor* para recibir atención personalizada de nuestro equipo 👩‍⚕️. ¡Que tengas un excelente día! ☀️💛"
 )
 
 MENSAJE_ASESOR = (
@@ -80,7 +98,46 @@ CACHE_EQUIVALENTES = {}
 MENSAJES_PROCESADOS = {}
 TTL_MENSAJES_SEGUNDOS = 300
 
-# Mapa bidireccional de genéricos y marcas comerciales frecuentes en Venezuela
+# Palabras relacionadas con laboratorios o fabricantes que no deben bloquear la búsqueda del producto
+PALABRAS_LABORATORIO = {
+    "laboratorio", "laboratorios", "lab", "labs", "fabricante",
+    "genven", "calox", "bayer", "pfizer", "megalabs", "letisan",
+    "cofasa", "elmor", "valmor", "beval", "spefar", "fermedic",
+    "biotech", "sanofi", "novartis", "roche", "abbott", "astrazeneca",
+    "gsk", "glaxo", "janssen", "merck", "msd", "takeda", "sandoz",
+    "eurofarma", "bagó", "bago", "boehringer", "lilly", "servier", "menarini"
+}
+
+# Correcciones ortográficas frecuentes en consultas farmacéuticas
+CORRECCIONES_TYPOS = {
+    "bromura": "bromuro",
+    "ipratopio": "ipratropio",
+    "acetaminofen": "acetaminofen",
+    "amoxicilina": "amoxicilina",
+    "clavulanico": "clavulanico",
+    "omeprazol": "omeprazol",
+    "losartan": "losartan",
+    "valsartan": "valsartan",
+    "diclofenac": "diclofenaco",
+    "ibuprofeno": "ibuprofeno",
+    "loratadina": "loratadina",
+    "cetirizina": "cetirizina",
+    "desloratadina": "desloratadina",
+    "azitromicina": "azitromicina",
+    "ciprofloxacina": "ciprofloxacino",
+    "levofloxacina": "levofloxacino",
+    "metformina": "metformina",
+    "atorvastatina": "atorvastatina",
+    "rosuvastatina": "rosuvastatina",
+    "clonazepam": "clonazepam",
+    "alprazolam": "alprazolam",
+    "pregabalina": "pregabalina",
+    "tramadol": "tramadol",
+    "economica": "economica",
+    "presentacion": "presentacion",
+}
+
+# Mapa bidireccional de genéricos y marcas comerciales frecuentes en Venezuela (solo misma molécula/composición)
 GRUPOS_EQUIVALENCIAS_LOCALES = [
     {"aspirina", "acido acetilsalicilico", "asaprol", "caloxpirina", "cardioaspirina", "coraspirina", "ecotrin"},
     {"acetaminofen", "paracetamol", "atamel", "tachipirin", "dol", "apiret", "analper"},
@@ -116,6 +173,7 @@ GRUPOS_EQUIVALENCIAS_LOCALES = [
     {"tramadol", "tramal"},
     {"pregabalina", "lyrica", "pregalex"},
     {"diosmina", "breinox", "daflon", "venosmil"},
+    {"bromuro de ipratropio", "bromuro ipratropio", "ipratropio", "atrovent"},
 ]
 
 MAPA_SINONIMOS_DIRECTOS = {}
@@ -159,6 +217,54 @@ def _normalizar(texto: str) -> str:
     texto = unicodedata.normalize("NFKD", texto or "")
     texto = "".join(c for c in texto if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", texto).strip().lower()
+
+
+def _corregir_typos_farmaceuticos(texto: str) -> str:
+    """Corrige errores ortográficos comunes como 'bromura' -> 'bromuro'."""
+    norm = _normalizar(texto)
+    palabras = []
+    for tok in norm.split():
+        palabras.append(CORRECCIONES_TYPOS.get(tok, tok))
+    return " ".join(palabras)
+
+
+def _quitar_palabras_laboratorio(texto: str) -> str:
+    """Elimina menciones de laboratorio/fabricante para no bloquear productos con otro laboratorio."""
+    norm = _corregir_typos_farmaceuticos(texto)
+    norm_plano = re.sub(r"[^\w\s]", " ", norm)
+    palabras = [p for p in norm_plano.split() if p not in PALABRAS_LABORATORIO]
+    return re.sub(r"\s+", " ", " ".join(palabras)).strip()
+
+
+def _es_solicitud_metodo_pago(texto: str) -> bool:
+    """Detecta si el cliente quiere pagar, cancelar o solicita los métodos/datos de pago."""
+    norm = _normalizar(texto)
+    norm_plano = re.sub(r"[^\w\s]", " ", norm)
+    norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
+    if not norm_plano:
+        return False
+
+    if any(p in norm_plano for p in ("donde queda", "ubicacion", "direccion", "horario")):
+        return False
+
+    frases_pago = (
+        "pagar", "cancelar", "hacer el pago", "realizar el pago", "voy a pagar",
+        "quiero pagar", "deseo pagar", "como pago", "como puedo pagar", "donde pago",
+        "donde puedo pagar", "a donde pago", "a donde transfiero", "como cancelo",
+        "voy a cancelar", "quiero cancelar", "deseo cancelar", "para pagar",
+        "para cancelar", "metodo de pago", "metodos de pago", "forma de pago",
+        "formas de pago", "datos de pago", "datos para pagar", "datos para cancelar",
+        "datos para transferir", "cuenta para transferir", "numero de cuenta",
+        "pago movil", "pagomovil", "bancolombia", "binance", "transferencia"
+    )
+    if any(f in norm_plano for f in frases_pago):
+        return True
+
+    palabras = set(norm_plano.split())
+    if len(palabras) <= 4 and palabras.intersection({"pagar", "cancelar", "pago", "pagos"}):
+        return True
+
+    return False
 
 
 def _activar_pausa_humano(telefono_cliente: str, motivo: str = "", notificar_cliente: bool = False):
@@ -267,7 +373,7 @@ def _reiniciar_sesion_unity(remitente: str):
 
 
 def _contiene_medicamento_restringido(texto: str) -> bool:
-    norm = _normalizar(texto)
+    norm = _corregir_typos_farmaceuticos(texto)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
     palabras = set(norm_plano.split())
@@ -280,7 +386,6 @@ def _contiene_medicamento_restringido(texto: str) -> bool:
 
 
 def _es_pregunta_funcion_medicamento(texto: str) -> bool:
-    """Detecta si el cliente pregunta para qué sirve, utilidad, efectos o función de un medicamento (incluso sin signos ¿?)."""
     norm = _normalizar(texto)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
@@ -310,7 +415,6 @@ def _es_pregunta_funcion_medicamento(texto: str) -> bool:
 
 
 def _pide_recetar_o_dosis_restringido(texto: str) -> bool:
-    """Solo devuelve True si pide explícitamente recetar, recomendar tomar o dar dosis/pauta."""
     norm = _normalizar(texto)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
@@ -324,7 +428,6 @@ def _pide_recetar_o_dosis_restringido(texto: str) -> bool:
 
 
 def _es_solo_consulta_precio_o_disponibilidad(texto: str) -> bool:
-    """Detecta si el cliente consulta precio/existencia sin pedir función, recomendación ni dosis."""
     if _es_pregunta_funcion_medicamento(texto) or _pide_recetar_o_dosis_restringido(texto):
         return False
 
@@ -343,7 +446,7 @@ def _es_solo_consulta_precio_o_disponibilidad(texto: str) -> bool:
         "precio", "precios", "cuanto cuesta", "cuanto vale", "cuesta", "vale",
         "tienen", "tiene", "tenes", "hay", "disponible", "disponibles",
         "disponibilidad", "existencia", "existencias", "stock", "busco", "necesito",
-        "cotizar", "cotizacion", "informar", "imagen", "recipe", "receta"
+        "cotizar", "cotizacion", "informar", "imagen", "recipe", "receta", "salen"
     )
     if any(ind in norm_plano for ind in indicadores_precio_stock):
         return True
@@ -355,7 +458,6 @@ def _es_solo_consulta_precio_o_disponibilidad(texto: str) -> bool:
 
 
 def _es_consulta_conversacional(texto_norm: str) -> bool:
-    """Detecta si el usuario está haciendo una pregunta abierta, pidiendo función de un medicamento, orientación, horario o ubicación (con o sin ¿?)."""
     if _es_pregunta_funcion_medicamento(texto_norm):
         return True
 
@@ -386,7 +488,6 @@ def _es_consulta_conversacional(texto_norm: str) -> bool:
 
 
 def _detectar_filtro_presentacion_en_texto(texto: str) -> str:
-    """Detecta si el cliente pidió explícitamente 'tabletas' o 'suspension' en su mensaje."""
     norm = _normalizar(texto)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     palabras = set(norm_plano.split())
@@ -402,7 +503,10 @@ def procesar_mensaje_usuario(texto: str, remitente: str = ""):
     if not texto_limpio:
         return MENSAJE_BIENVENIDA_UNITY, None
 
-    minuscula = _normalizar(texto_limpio)
+    if _es_solicitud_metodo_pago(texto_limpio):
+        return MENSAJE_METODOS_PAGO, None
+
+    minuscula = _corregir_typos_farmaceuticos(texto_limpio)
 
     saludos = (
         "buenos dias", "buen dia", "buenas tardes", "buena tarde",
@@ -433,9 +537,22 @@ def procesar_mensaje_usuario(texto: str, remitente: str = ""):
 
     frases_relleno = (
         "buenos dias", "buen dia", "buenas tardes", "buena tarde",
-        "buenas noches", "buena noche", "por favor cotizar estos medicamentos",
+        "buenas noches", "buena noche",
+        "por favor que precio salen los siguientes medicamentos",
+        "que precio salen los siguientes medicamentos",
+        "que precio salen los siguientes",
+        "salen los siguientes medicamentos",
+        "salen los siguientes",
+        "por favor cotizar estos medicamentos",
         "por favor cotizar", "me pueden informar el precio", "pueden informar el precio",
         "me pueden informar", "pueden informar", "me podrian informar", "podrian informar",
+        "tambien por favor la presentacion mas economica",
+        "tambien por favor la presentacion economica",
+        "la presentacion mas economica",
+        "presentacion mas economica",
+        "presentacion economica",
+        "mas economica",
+        "en bolivares y en pesos",
         "gracias por su atencion", "gracias por la atencion", "muchas gracias", "gracias"
     )
 
@@ -448,7 +565,8 @@ def procesar_mensaje_usuario(texto: str, remitente: str = ""):
         "puedes", "podrias", "podrías", "puede", "podria", "podría",
         "decir", "decirme", "consultar", "averiguar", "dime", "explicame", "cuentame",
         "informar", "informarme", "cotizar", "cotizacion", "estos", "medicamentos", "medicamento",
-        "precio", "precios", "cuanto", "cuánto", "cuesta", "cuestan", "vale", "valen",
+        "precio", "precios", "cuanto", "cuánto", "cuesta", "cuestan", "vale", "valen", "salen",
+        "siguientes", "siguiente", "tambien", "también", "economica", "económica", "presentacion", "presentación",
         "en", "existencia", "existencias", "stock",
         "de", "del", "la", "el", "los", "las",
         "un", "una", "unos", "unas",
@@ -468,7 +586,7 @@ def procesar_mensaje_usuario(texto: str, remitente: str = ""):
 
     terminos = []
     for linea_cruda in texto_limpio.splitlines():
-        linea_norm = _normalizar(linea_cruda)
+        linea_norm = _corregir_typos_farmaceuticos(linea_cruda)
         if not linea_norm:
             continue
 
@@ -503,9 +621,9 @@ def procesar_mensaje_usuario(texto: str, remitente: str = ""):
                 i += 1
             termino = " ".join(filtradas_sin_x).strip()
             if termino and termino not in saludos and termino not in despedidas_exactas and termino not in terminos:
-                terminos.append(termino)
+                if not re.search(r"\b(?:salen|siguientes|economica|presentacion|bolivares|pesos)\b", termino):
+                    terminos.append(termino)
 
-    # Si el cliente solo escribió una aclaratoria de presentación o concentración (ej. "Lo busco en tabletas" o "de 875mg")
     ultimo_previo = _obtener_ultimo_termino_buscado(remitente)
     if not terminos and ultimo_previo and (filtro_presentacion or re.search(r"\b\d+\b", texto_plano)):
         nums_nuevos = re.findall(r"\b\d+\b", texto_plano)
@@ -558,7 +676,6 @@ def _a_numero(valor, por_defecto=0.0) -> float:
 
 
 def _clasificar_presentacion(descripcion: str) -> str:
-    """Clasifica un producto en 'tabletas', 'suspension' o 'otras' según su descripción en inventario."""
     norm = _normalizar(descripcion)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     norm_plano = re.sub(r"\s+", " ", norm_plano).strip()
@@ -602,15 +719,14 @@ def _formatear_item_producto(p: dict) -> str:
 
 
 def _limpiar_nombre_base_medicamento(nombre: str) -> str:
-    clave = _normalizar(nombre)
+    clave = _quitar_palabras_laboratorio(nombre)
     clave = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:mg|ml|gr|g|mcg|ui)\b", "", clave)
     clave = re.sub(r"\b\d+\b", "", clave)
-    clave = re.sub(r"\b(?:crema|gel|unguento|pomada|solucion|gotas|jarabe|suspension|tabletas|capsulas)\b", "", clave)
+    clave = re.sub(r"\b(?:crema|gel|unguento|pomada|solucion|gotas|jarabe|suspension|tabletas|capsulas|spray|pediatrico|pediatrica)\b", "", clave)
     return re.sub(r"\s+", " ", clave).strip()
 
 
 def _obtener_equivalentes_locales(nombre_medicamento: str) -> list:
-    """Devuelve lista de sinónimos/marcas comerciales locales para un genérico o marca (ej. 'aspirina' -> ['asaprol', 'caloxpirina', ...])."""
     base = _limpiar_nombre_base_medicamento(nombre_medicamento)
     if not base:
         return []
@@ -622,13 +738,35 @@ def _obtener_equivalentes_locales(nombre_medicamento: str) -> list:
     return []
 
 
+def _es_equivalencia_valida_para_consulta(clave_original: str, candidato: str) -> bool:
+    if not clave_original or not candidato or candidato == clave_original:
+        return False
+    if len(candidato) < 3 or len(candidato.split()) > 4:
+        return False
+
+    locales_orig = set(_obtener_equivalentes_locales(clave_original))
+    if locales_orig:
+        return candidato in locales_orig
+
+    orig_tiene_clav = "clavulanic" in clave_original or clave_original in {"fulgram", "augmentin", "clavumox", "curam"}
+    cand_tiene_clav = "clavulanic" in candidato or candidato in {"fulgram", "augmentin", "clavumox", "curam"}
+    if orig_tiene_clav != cand_tiene_clav:
+        return False
+
+    return True
+
+
 def _resolver_equivalentes_gemini(nombre_medicamento: str) -> list:
-    """Devuelve lista de nombres equivalentes (principio activo o marcas comerciales en Venezuela con la MISMA molécula)."""
     clave = _limpiar_nombre_base_medicamento(nombre_medicamento)
     if not clave or len(clave) < 3:
         return []
     if clave in CACHE_EQUIVALENTES:
         return CACHE_EQUIVALENTES[clave]
+
+    locales = _obtener_equivalentes_locales(clave)
+    if locales:
+        CACHE_EQUIVALENTES[clave] = locales[:8]
+        return locales[:8]
 
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
@@ -640,15 +778,12 @@ def _resolver_equivalentes_gemini(nombre_medicamento: str) -> list:
                 "parts": [
                     {
                         "text": (
-                            f"Para el medicamento '{clave}' en farmacias de Venezuela, devuelve una lista JSON con su principio activo genérico exacto "
-                            f"(separado por espacios si es compuesto, sin guiones) y las marcas comerciales más conocidas en Venezuela que contienen EXACTAMENTE esa misma molécula (en minúsculas, sin dosis). "
-                            f"Ejemplos:\n"
-                            f"- 'aspirina' -> [\"acido acetilsalicilico\", \"asaprol\", \"caloxpirina\", \"cardioaspirina\", \"coraspirina\"]\n"
-                            f"- 'fulgram' -> [\"amoxicilina acido clavulanico\", \"augmentin\", \"clavumox\", \"curam\"]\n"
-                            f"- 'longacef' -> [\"cefixima\"]\n"
-                            f"- 'tafil' -> [\"alprazolam\"]\n"
-                            f"NUNCA incluyas fármacos de distinta molécula o composición (ej. NO pongas amoxiduo/amoxicilina sola para fulgram/amoxicilina+clavulánico, ni valsartán para losartán). "
-                            f"Si no aplica o no se reconoce, responde []."
+                            f"Eres un verificador estricto de composición farmacológica en Venezuela para '{clave}'. "
+                            f"Devuelve una lista JSON SOLO con el principio activo genérico exacto y marcas comerciales que tengan "
+                            f"EXACTAMENTE la misma molécula o misma combinación exacta de principios activos que '{clave}' (en minúsculas, sin dosis). "
+                            f"Regla estricta para TODOS los productos: si no estás 100% seguro de que tiene exactamente la misma composición química "
+                            f"(misma molécula y misma combinación), NO lo incluyas; ante cualquier duda responde []. "
+                            f"Nunca mezcles monodrogas con combinaciones ni marcas de distinta fórmula."
                         )
                     }
                 ]
@@ -677,7 +812,7 @@ def _resolver_equivalentes_gemini(nombre_medicamento: str) -> list:
         for item in lista:
             val = re.sub(r"[^\w\s]", " ", _normalizar(str(item)))
             val = re.sub(r"\s+", " ", val).strip()
-            if val and val != clave and len(val.split()) <= 4 and val not in limpios:
+            if _es_equivalencia_valida_para_consulta(clave, val) and val not in limpios:
                 limpios.append(val)
         CACHE_EQUIVALENTES[clave] = limpios[:8]
         return limpios[:8]
@@ -693,9 +828,9 @@ def _filtrar_por_presentacion_deseada(productos: list, filtro_pres: str) -> list
 
 
 def buscar_productos(termino: str, limite: int = 15, permitir_relajar_dosis: bool = True) -> list:
-    filtro_pres = _detectar_filtro_presentacion_en_texto(termino)
-    termino_norm = _normalizar(termino)
-    termino_norm = re.sub(r"(\d+)([a-z]+)", r"\1 \2", termino_norm)
+    termino_corregido = _corregir_typos_farmaceuticos(termino)
+    filtro_pres = _detectar_filtro_presentacion_en_texto(termino_corregido)
+    termino_norm = re.sub(r"(\d+)([a-z]+)", r"\1 \2", termino_corregido)
     termino_norm = re.sub(r"([a-z]+)(\d+)", r"\1 \2", termino_norm)
     termino_norm = re.sub(r"[^\w\s]", " ", termino_norm)
     termino_norm = re.sub(r"\s+", " ", termino_norm).strip()
@@ -754,36 +889,44 @@ def buscar_productos(termino: str, limite: int = 15, permitir_relajar_dosis: boo
         return _filtrar_por_presentacion_deseada(hallados, filtro_pres)
 
     coincidencias = _filtrar(palabras)
-    if not coincidencias and permitir_relajar_dosis and len(palabras) > 1:
-        solo_nombres = [p for p in palabras if not p.isdigit() and len(p) >= 3]
-        if solo_nombres:
-            coincidencias = _filtrar(solo_nombres)
+    if coincidencias:
+        return coincidencias
 
-    return coincidencias
+    # Reintento sin palabras de laboratorio (ej. cliente escribió "dorixina flex genven" por error)
+    palabras_sin_lab = [p for p in palabras if p not in PALABRAS_LABORATORIO]
+    if len(palabras_sin_lab) < len(palabras) and palabras_sin_lab:
+        coincidencias_sin_lab = _filtrar(palabras_sin_lab)
+        if coincidencias_sin_lab:
+            return coincidencias_sin_lab
+
+    if permitir_relajar_dosis and len(palabras_sin_lab) > 1:
+        solo_nombres = [p for p in palabras_sin_lab if not p.isdigit() and len(p) >= 3]
+        if solo_nombres:
+            return _filtrar(solo_nombres)
+
+    return []
 
 
 def buscar_productos_con_equivalente(termino: str, limite: int = 15) -> tuple[list, str]:
-    """
-    Orden de búsqueda inteligente:
-    1. Coincidencia exacta (incluyendo dosis como 875mg y presentación como tabletas si se pidió).
-    2. Si indicó dosis o presentación y no existe esa marca en esa dosis/presentación (ej. Fulgram 875mg),
-       busca equivalentes del mismo principio activo con esa dosis/presentación (ej. Amoxicilina-Ac Clavulanico 875mg-125mg Genven).
-    3. Si tampoco hay equivalentes con esa dosis, relaja la dosis en la marca original o en sus equivalentes.
-    """
-    filtro_pres = _detectar_filtro_presentacion_en_texto(termino)
-    numeros = re.findall(r"\b\d+\b", _normalizar(termino))
+    termino_corregido = _corregir_typos_farmaceuticos(termino)
+    termino_sin_lab = _quitar_palabras_laboratorio(termino_corregido)
+    filtro_pres = _detectar_filtro_presentacion_en_texto(termino_corregido)
+    numeros = re.findall(r"\b\d+\b", termino_corregido)
     dosis_str = f" {numeros[0]}" if numeros else ""
     pres_str = f" {filtro_pres}" if filtro_pres else ""
 
-    # 1. Búsqueda estricta (respetando dosis y presentación si fueron especificadas)
-    directos_estrictos = buscar_productos(termino, limite=limite, permitir_relajar_dosis=False)
+    directos_estrictos = buscar_productos(termino_corregido, limite=limite, permitir_relajar_dosis=False)
     if directos_estrictos:
         return directos_estrictos, ""
 
-    # 2. Buscar equivalentes del mismo principio activo respetando dosis y presentación (ej. Fulgram 875mg -> Amoxicilina Ac Clavulanico 875mg)
-    candidatos_eq = _obtener_equivalentes_locales(termino)
+    if termino_sin_lab and termino_sin_lab != termino_corregido:
+        directos_sin_lab = buscar_productos(termino_sin_lab, limite=limite, permitir_relajar_dosis=False)
+        if directos_sin_lab:
+            return directos_sin_lab, ""
+
+    candidatos_eq = _obtener_equivalentes_locales(termino_corregido)
     if not candidatos_eq:
-        candidatos_eq = _resolver_equivalentes_gemini(termino)
+        candidatos_eq = _resolver_equivalentes_gemini(termino_corregido)
 
     if candidatos_eq and (dosis_str or pres_str):
         hallados_eq_exactos = []
@@ -806,13 +949,11 @@ def buscar_productos_con_equivalente(termino: str, limite: int = 15) -> tuple[li
         if hallados_eq_exactos:
             return hallados_eq_exactos, ", ".join(nombres_eq_encontrados[:3])
 
-    # 3. Si el usuario NO pidió explícitamente 'tabletas', probar relajando dosis en el nombre original (ej. Fulgram Suspensión)
     if not filtro_pres:
-        directos_relajados = buscar_productos(termino, limite=limite, permitir_relajar_dosis=True)
+        directos_relajados = buscar_productos(termino_sin_lab or termino_corregido, limite=limite, permitir_relajar_dosis=True)
         if directos_relajados:
             return directos_relajados, ""
 
-    # 4. Finalmente, buscar equivalentes sin restricción de dosis (respetando presentación si la pidió)
     if candidatos_eq:
         hallados_combinados = []
         codigos_vistos = set()
@@ -838,19 +979,20 @@ def buscar_productos_con_equivalente(termino: str, limite: int = 15) -> tuple[li
 
 
 def formatear_respuesta_productos(termino: str, productos: list, principio_equivalente: str = "") -> str:
+    termino_mostrar = _corregir_typos_farmaceuticos(termino)
     es_restringido = (
-        _contiene_medicamento_restringido(termino)
+        _contiene_medicamento_restringido(termino_mostrar)
         or _contiene_medicamento_restringido(principio_equivalente)
         or any(_contiene_medicamento_restringido(str(p.get("descripcion") or "")) for p in productos)
     )
     grupos = _agrupar_productos_por_presentacion(productos)
     if principio_equivalente:
         encabezado_busqueda = (
-            f"🔎 *Consulta: {termino}*\n"
-            f"ℹ️ No tenemos *{termino}* disponible en este momento, pero contamos con presentaciones con ese mismo principio activo (*{principio_equivalente}*):\n"
+            f"🔎 *Consulta: {termino_mostrar}*\n"
+            f"ℹ️ No tenemos *{termino_mostrar}* disponible en este momento, pero contamos con presentaciones con ese mismo principio activo (*{principio_equivalente}*):\n"
         )
     else:
-        encabezado_busqueda = f"🔎 *Resultados para {termino}:* (✅ Disponible en inventario)\n"
+        encabezado_busqueda = f"🔎 *Resultados para {termino_mostrar}:* (✅ Disponible en inventario)\n"
 
     lineas = [
         f"{MENSAJE_BIENVENIDA_PRODUCTO}",
@@ -885,11 +1027,10 @@ def formatear_respuesta_productos(termino: str, productos: list, principio_equiv
 
 
 def responder_consulta_productos(termino_o_lista):
-    """Devuelve texto formateado si encuentra productos (o sus equivalentes por principio activo/marca) en inventario."""
     terminos = termino_o_lista if isinstance(termino_o_lista, list) else [termino_o_lista]
 
     if len(terminos) == 1:
-        termino = terminos[0]
+        termino = _corregir_typos_farmaceuticos(terminos[0])
         encontrados, eq = buscar_productos_con_equivalente(termino)
         if not encontrados:
             return None
@@ -898,7 +1039,8 @@ def responder_consulta_productos(termino_o_lista):
     alguno_encontrado = False
     alguno_restringido = False
     bloques = [f"{MENSAJE_BIENVENIDA_PRODUCTO}"]
-    for term in terminos:
+    for raw_term in terminos:
+        term = _corregir_typos_farmaceuticos(raw_term)
         encontrados, eq = buscar_productos_con_equivalente(term)
         bloques.append(f"🔎 *Consulta: {term}*")
         if not encontrados:
@@ -948,7 +1090,7 @@ def responder_consulta_productos(termino_o_lista):
 
 
 def _extraer_palabras_clave_inventario(consulta: str) -> list:
-    norm = _normalizar(consulta)
+    norm = _corregir_typos_farmaceuticos(consulta)
     norm_plano = re.sub(r"[^\w\s]", " ", norm)
     stop = {
         "hola", "unity", "tienen", "tiene", "hay", "busco", "necesito", "quiero",
@@ -1026,6 +1168,9 @@ def _llamar_gemini_con_reintentos(payload: dict, timeout: int = 25, max_reintent
 
 
 def consultar_asistente_unity(remitente: str, mensaje_usuario: str) -> str:
+    if _es_solicitud_metodo_pago(mensaje_usuario):
+        return MENSAJE_METODOS_PAGO
+
     if _pide_recetar_o_dosis_restringido(mensaje_usuario) and not _es_pregunta_funcion_medicamento(mensaje_usuario):
         return MENSAJE_BLOQUEO_CONTROLADOS
 
@@ -1045,15 +1190,21 @@ def consultar_asistente_unity(remitente: str, mensaje_usuario: str) -> str:
         "Eres *✨🤖 UNITY — TU GUÍA DE FARMACIA Y ASISTENTE VIRTUAL 🩺✨*, cercano, ameno y humanizado al servicio de todos los clientes de Farmacia Unitas Norte (RIF: J-298120886) en Venezuela. "
         "Atiendes al cliente desde el inicio de la conversación. Cada vez que menciones tu nombre, resáltalo con estilo y emoticones como *✨🤖 UNITY — TU GUÍA DE FARMACIA 🩺✨*. "
         "Operas bajo los criterios generales de orientación sanitaria alineados con la normativa del Ministerio del Poder Popular para la Salud (MPPS) y la Ley Orgánica de Drogas en Venezuela. "
-        "Responde siempre en español con un tono muy humano, cercano, cálido, empático y conversacional para WhatsApp (unos 140-190 palabras), usando viñetas claras, negritas simples con *asteriscos* y bastantes emoticones naturales y expresivos (como 👋, 😊, 🩺, 💊, 🧴, 💧, 🌿, 📍, ⏰, ✨, 💙, 🎙️, 👩‍⚕️, ⚠️). "
+        "Responde siempre en español con un tono muy humano, cercano, cálido, empático y conversacional para WhatsApp (unos 140-190 palabras), usando viñetas claras, negritas simples con *asteriscos* y bastantes emoticones naturales y expresivos (como 👋, 😊, 🩺, 💊, 🧴, 💧, 🌿, 📍, ⏰, ✨, 💙, 🎙️, 👩‍⚕️, ⚠️, 💳). "
         "NUNCA uses expresiones como 'medicamentos sencillos' ni 'productos sencillos', ni te presentes como médico.\n\n"
         "FUNCIONES DE UNITY (PARA EXPLICARLAS SI EL CLIENTE PREGUNTA QUÉ HACES O CÓMO APROVECHARTE):\n"
         "- Consulta rápida de precios y disponibilidad de inventario al momento, separando presentaciones como tabletas y suspensión 💊🧴✨.\n"
         "- Explicación clara de para qué sirve o cuál es la función de cualquier medicamento (incluidos controlados, psicotrópicos y antibióticos) y orientación en malestares leves 🩺🌿.\n"
         "- Comprensión de notas de voz/audios enviados por WhatsApp 🎙️.\n"
         "- Lectura de fotos de récipes médicos, cajas y listas de medicamentos 📋💊.\n"
+        "- Envío de métodos de pago (Pago Móvil, Bancolombia y Binance) 💳.\n"
         "- Envío de la ubicación exacta, enlace de Google Maps 📍 y horario de atención ⏰.\n"
         "- Atención personalizada con nuestro equipo escribiendo *asesor* 👩‍⚕️.\n\n"
+        "MÉTODOS DE PAGO:\n"
+        "- Si el usuario dice que quiere pagar, cancelar o pide los datos/métodos de pago, proporciónale exactamente estos datos y pídele que envíe el capture (comprobante) por este chat:\n"
+        "  • *Pago Móvil:* Cédula 1872811 | Teléfono 04147176275 | Banco de Venezuela\n"
+        "  • *Bancolombia:* Cuenta 82492740426 | Dariangela Valeria Sánchez S. | Ahorro\n"
+        "  • *Binance:* ID 153484973 | Correo Andres.regalado98@gmail.com\n\n"
         "UBICACIÓN Y HORARIO DE LA FARMACIA:\n"
         "- Si el usuario pregunta dónde queda, la dirección o cómo llegar a Farmacia Unitas Norte, respóndele con mucho entusiasmo dando la dirección exacta: *Calle 5 entre carreras 11 y 12 de La Concordia, media cuadra bajando del Hospital Central* 📍, e incluye siempre este enlace directo de Google Maps: https://maps.app.goo.gl/4gkAosGHE3Swu4js5\n"
         "- Si el usuario pregunta por el horario de trabajo, si están abiertos o si abren los domingos, infórmale con claridad:\n"
@@ -1062,7 +1213,7 @@ def consultar_asistente_unity(remitente: str, mensaje_usuario: str) -> str:
         "REGLAS NORMATIVAS Y DE SEGURIDAD:\n"
         "1. FUNCIÓN DE CUALQUIER MEDICAMENTO (INCLUIDOS CONTROLADOS, PSICOTRÓPICOS Y ANTIBIÓTICOS): SIEMPRE que pregunten para qué sirve, cuál es la función, utilidad, beneficios o qué hace un medicamento (con o sin signos de interrogación, por ejemplo 'para que sirve acetaminofen', 'que sirve clonazepam', 'funcion del tramadol', 'pa que sirve amoxicilina'), RESPONDE explicando claramente su función terapéutica o farmacológica general (a qué familia pertenece y para qué situaciones se utiliza habitualmente), SIN recetar, SIN recomendar tomarlo y SIN dar dosis ni pautas de uso. Además, si en el contexto interno aparece disponibilidad de ese medicamento en inventario, puedes mencionarla brevemente al final. Si es un antibiótico, psicotrópico o estupefaciente, indica brevemente que su uso y dosificación corresponden exclusivamente a un médico.\n"
         "2. SEPARACIÓN DE PRESENTACIONES EN INVENTARIO: Cuando menciones productos del contexto de inventario que tengan tabletas/cápsulas y suspensión/jarabe, sepáralos claramente en dos bloques (*💊 Tabletas / Cápsulas* y *🧴 Suspensión / Jarabe*).\n"
-        "3. OPCIONES CON EL MISMO PRINCIPIO ACTIVO (SOLO SI ESTÁ EXPLICITAMENTE MARCADO COMO EQUIVALENTE): NUNCA inventes ni sugieras medicamentos o principios activos equivalentes por tu cuenta (por ejemplo, NUNCA digas que valsartán es equivalente a losartán, bisoprolol, aspirina, dihidrolip o similares). ÚNICAMENTE si en el contexto aparece explícitamente '[PRESENTACIÓN EQUIVALENTE A ...]', indícale con amabilidad las presentaciones comerciales disponibles con ese mismo principio activo (por ejemplo Asaprol o Caloxpirina para Aspirina, o Amoxicilina-Ácido Clavulánico para Fulgram) y dale sus precios y disponibilidad.\n"
+        "3. OPCIONES CON EL MISMO PRINCIPIO ACTIVO (SOLO SI ESTÁ EXPLICITAMENTE MARCADO COMO EQUIVALENTE): Regla general para TODOS los productos: NUNCA inventes, supongas ni sugieras medicamentos o principios activos equivalentes por tu cuenta si no tienen exactamente la misma composición química. ÚNICAMENTE si en el contexto aparece explícitamente '[PRESENTACIÓN EQUIVALENTE A ...]', indícale con amabilidad las presentaciones disponibles con ese mismo principio activo y sus precios y disponibilidad.\n"
         "4. PRECIOS Y DISPONIBILIDAD DE ANTIBIÓTICOS, PSICOTRÓPICOS Y ESTUPEFACIENTES: SIEMPRE que un récipe o consulta incluya un antibiótico, psicotrópico o estupefaciente, informa su precio y disponibilidad según el inventario, SIN recetar, SIN recomendarlo y SIN dar dosis ni pautas de uso.\n"
         "5. PROHIBICIÓN DE RECETAR O RECOMENDAR ANTIBIÓTICOS, PSICOTRÓPICOS Y ESTUPEFACIENTES: NUNCA recomiendes, sugieras, recetes ni des dosis o pautas de uso de antibióticos, psicotrópicos o estupefacientes. NUNCA exijas ni menciones récipe médico para antiinflamatorios, analgésicos (como meloxicam, ibuprofeno, diclofenac, acetaminofén), antialérgicos ni otros medicamentos de uso cotidiano.\n"
         "6. Ante malestares leves comunes o consultas sobre analgésicos/antiinflamatorios cotidianos (como meloxicam, dolor de cabeza leve, malestar estomacal ocasional, acidez, congestión leve o cansancio), desarrolla una respuesta amena y empática explicando su uso general, opciones habituales y medidas de alivio (sin diagnosticar ni dar dosis fijas como consulta médica).\n"
